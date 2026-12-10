@@ -49,11 +49,29 @@ docker compose up --build
    ```
 3. Llamar con header `Authorization: Bearer <token>`.
 
-## Tests
+## Tests y cobertura (JaCoCo)
+
+Meta de examen: **100% líneas y branches** (gate en `verify`).
 
 ```bash
-./mvnw test
+export JAVA_HOME="$(/usr/libexec/java_home -v 25)"   # macOS
+./mvnw -B clean verify
+open target/site/jacoco/index.html
 ```
+
+### Exclusiones JaCoCo / Sonar
+
+| Clase | Motivo |
+|-------|--------|
+| `Application` | Bootstrap Spring Boot |
+| `OracleWalletBootstrap` | Carga wallet / S3 en arranque |
+| `OracleJdbcUrl` | Construcción JDBC con TNS_ADMIN |
+
+### SonarCloud
+
+Workflow `.github/workflows/sonarqube.yml` (OIDC).  
+Proyecto: `TriniCorvalan_ms-moderacion`.  
+`publish-ecr` depende del quality gate (`needs: sonarqube`).
 
 ## Estructura de capas
 
