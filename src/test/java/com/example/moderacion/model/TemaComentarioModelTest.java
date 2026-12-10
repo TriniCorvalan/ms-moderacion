@@ -1,6 +1,7 @@
 package com.example.moderacion.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -31,8 +32,6 @@ class TemaComentarioModelTest {
 		assertEquals(EstadoContenido.BANEADO, tema.getEstado());
 		assertEquals(ahora, tema.getFechaCreacion());
 		assertNotNull(tema.toString());
-		assertEquals(tema, tema);
-		assertEquals(tema.hashCode(), tema.hashCode());
 
 		Tema mismo = new Tema();
 		mismo.setId(1L);
@@ -48,8 +47,8 @@ class TemaComentarioModelTest {
 		Tema distinto = new Tema();
 		distinto.setId(9L);
 		assertNotEquals(tema, distinto);
-		assertNotEquals(tema, null);
-		assertNotEquals(tema, "x");
+		assertFalse(tema.equals(null));
+		assertFalse(tema.equals("x"));
 	}
 
 	@Test
@@ -70,7 +69,6 @@ class TemaComentarioModelTest {
 		assertEquals(EstadoContenido.ACTIVO, comentario.getEstado());
 		assertEquals(ahora, comentario.getFechaCreacion());
 		assertTrue(comentario.toString().contains("Hola"));
-		assertEquals(comentario, comentario);
 
 		Comentario mismo = new Comentario();
 		mismo.setId(5L);
@@ -85,8 +83,8 @@ class TemaComentarioModelTest {
 		Comentario distinto = new Comentario();
 		distinto.setId(8L);
 		assertNotEquals(comentario, distinto);
-		assertNotEquals(comentario, null);
-		assertNotEquals(comentario, "x");
+		assertFalse(comentario.equals(null));
+		assertFalse(comentario.equals("x"));
 	}
 
 	@Test
